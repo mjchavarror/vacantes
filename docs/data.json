@@ -1,0 +1,183 @@
+{
+ "actualizado": "2026-12-11 19:55",
+ "total": 3,
+ "vacantes": [
+  {
+   "id": "2a5379737bc5",
+   "universidad": "Universidad de los Andes",
+   "titulo": "Convocatoria - Facultad de Ciencias Sociales | Universidad de los Andes Colombia",
+   "url": "https://cienciassociales.uniandes.edu.co/category/convocatoria/page/2/",
+   "extracto": "Convocatoria - Facultad de Ciencias Sociales | Universidad de los Andes Colombia Convocatoria Loading... Convocatoria Abierta: Orientador/a Laboral para Ciencias Sociales Universidad de Los Andes invita a profesionales interesados/as a participar en el proceso de selección para ocupar el cargo de Orientador/a Laboral para Ciencias Sociales. Convocatoria para profesor/a de Japonés Universidad de Los Andes invita a pro",
+   "primera_vez": "2026-12-11",
+   "nueva": true,
+   "ajuste": "media",
+   "puntos": 5,
+   "coincidencias": [
+    "ciencias sociales",
+    "educacion",
+    "estudios culturales"
+   ],
+   "tipo": "investigacion",
+   "modalidad": "presencial",
+   "ciudad": "Bogota",
+   "motivo_geo": "Presencial en Bogota: toda modalidad sirve",
+   "cierre": null,
+   "estado": "sin_fecha",
+   "alertas": [
+    "No se detectó fecha de cierre: confirmar en la fuente"
+   ]
+  },
+  {
+   "id": "29d9c35bfc41",
+   "universidad": "Universidad del Cauca",
+   "titulo": "Investigadores Unicaucanos compartieron sus avances científicos en escenarios internacionales de ciencia y tecnología de alimentos - home",
+   "url": "https://www.unicauca.edu.co/noticias-actualidad/investigadores-unicaucanos-compartieron-sus-avances-cientificos-en-escenarios-internacionales-de-ciencia-y-tecnologia-de-alimentos/",
+   "extracto": "Investigadores Unicaucanos compartieron sus avances científicos en escenarios internacionales de ciencia y tecnología de alimentos - home Buscar Aumentar letra Reducir letra Aumentar Espaciado Disminuir Espaciado Escala de Grises Contraste Fuente Dislexia Resaltar Enlaces Restablecer Centro de relevo Calendario Académico SIMCA Programa LVMEN PSI PSE Encuentra lo que necesitas en segundos. Explora, descubre y obtén re",
+   "primera_vez": "2026-12-11",
+   "nueva": true,
+   "ajuste": "baja",
+   "puntos": 4,
+   "coincidencias": [
+    "educacion",
+    "sistemas alimentarios",
+    "sostenibilidad"
+   ],
+   "tipo": "investigacion",
+   "modalidad": "presencial",
+   "ciudad": "Cali",
+   "motivo_geo": "Presencial en Cali: toda modalidad sirve",
+   "cierre": null,
+   "estado": "sin_fecha",
+   "alertas": [
+    "Parece exigir doctorado (tu máximo título es maestría)",
+    "No se detectó fecha de cierre: confirmar en la fuente"
+   ]
+  },
+  {
+   "id": "d306b759c720",
+   "universidad": "Universidad de los Andes",
+   "titulo": "Convocatoria - Facultad de Ciencias Sociales | Universidad de los Andes Colombia",
+   "url": "https://cienciassociales.uniandes.edu.co/category/convocatoria/page/5/",
+   "extracto": "Convocatoria - Facultad de Ciencias Sociales | Universidad de los Andes Colombia Convocatoria Loading... Convocatoria docente profesor/a Departamento de Psicología El Departamento de Psicología de la Universidad de los Andes (Lugar número 1 en Colombia y número 6 en Latinoamérica de acuerdo con el Ranking QS de Universidades) desea vincular... Convocatoria docente profesor/a Departamento de Historia y Geografía El De",
+   "primera_vez": "2026-12-11",
+   "nueva": true,
+   "ajuste": "baja",
+   "puntos": 3,
+   "coincidencias": [
+    "ciencias sociales",
+    "educacion"
+   ],
+   "tipo": "ocasional",
+   "modalidad": "presencial",
+   "ciudad": "Bogota",
+   "motivo_geo": "Presencial en Bogota: toda modalidad sirve",
+   "cierre": null,
+   "estado": "sin_fecha",
+   "alertas": [
+    "No se detectó fecha de cierre: confirmar en la fuente"
+   ]
+  }
+ ],
+ "salud": {
+  "unal": {
+   "paginas_leidas": 19,
+   "documentos": 19,
+   "errores": [
+    "https://fchs.manizales.unal.edu.co/: SSLError",
+    "http://bogota.unal.edu.co/convocatorias/estudiantes-auxiliares: HTTPError",
+    "https://docentes.unal.edu.co/concurso-profesoral/: HTTPError"
+   ],
+   "estado": "ok",
+   "nombre": "Universidad Nacional de Colombia",
+   "vacantes_compatibles": 0
+  },
+  "uniandes": {
+   "paginas_leidas": 27,
+   "documentos": 27,
+   "errores": [
+    "https://investigacioncreacion.uniandes.edu.co/es/convocatorias-internas-proyectos: SSLError"
+   ],
+   "estado": "ok",
+   "nombre": "Universidad de los Andes",
+   "vacantes_compatibles": 2
+  },
+  "javeriana": {
+   "paginas_leidas": 3,
+   "documentos": 3,
+   "errores": [],
+   "estado": "ok",
+   "nombre": "Pontificia Universidad Javeriana",
+   "vacantes_compatibles": 0
+  },
+  "univalle": {
+   "paginas_leidas": 39,
+   "documentos": 39,
+   "errores": [
+    "https://proxse16.univalle.edu.co/~viceacademica//bdc/index.php?c=34: ConnectionError",
+    "https://proxse16.univalle.edu.co/~viceacademica//bdc/index.php?c=33: ReadTimeout",
+    "https://proxse16.univalle.edu.co/~viceacademica//bdc/index.php?c=32: ReadTimeout",
+    "https://proxse16.univalle.edu.co/~viceacademica//bdc/index.php?c=31: ReadTimeout",
+    "https://proxse16.univalle.edu.co/~viceacademica//bdc/index.php?c=29: ReadTimeout"
+   ],
+   "estado": "ok",
+   "nombre": "Universidad del Valle",
+   "vacantes_compatibles": 0
+  },
+  "udea": {
+   "paginas_leidas": 40,
+   "documentos": 40,
+   "errores": [],
+   "estado": "ok",
+   "nombre": "Universidad de Antioquia",
+   "vacantes_compatibles": 0
+  },
+  "ucaldas": {
+   "paginas_leidas": 11,
+   "documentos": 11,
+   "errores": [],
+   "estado": "ok",
+   "nombre": "Universidad de Caldas",
+   "vacantes_compatibles": 0
+  },
+  "unicordoba": {
+   "paginas_leidas": 0,
+   "documentos": 0,
+   "errores": [
+    "https://www.unicordoba.edu.co/: SSLError"
+   ],
+   "estado": "sin_acceso",
+   "nombre": "Universidad de Córdoba",
+   "vacantes_compatibles": 0
+  },
+  "unicauca": {
+   "paginas_leidas": 12,
+   "documentos": 12,
+   "errores": [],
+   "estado": "ok",
+   "nombre": "Universidad del Cauca",
+   "vacantes_compatibles": 1
+  },
+  "ut": {
+   "paginas_leidas": 40,
+   "documentos": 40,
+   "errores": [
+    "https://administrativos.ut.edu.co/oficina-de-relaciones-interinstitucionales-e-internacionales/convocatorias.html: HTTPError",
+    "http://administrativos.ut.edu.co/vicerrectoria-academica/comites/comite-de-desarrollo-a-la-docencia/comisiones-de-estudio-para-profesores-de-planta.html: HTTPError",
+    "http://administrativos.ut.edu.co/vicerrectoria-academica/comites/comite-central-de-evaluacion-y-escalafon-profesoral/ingreso-en-el-escalafon-docente.html: HTTPError",
+    "http://administrativos.ut.edu.co/vicerrectoria-academica/comites/comite-central-de-evaluacion-y-escalafon-profesoral/ascenso-en-el-escalafon-docente.html: HTTPError",
+    "https://www.ut.edu.co/atencion-al-ciudadano-ut/manuales/generales-estudiantes-docentes-y-funcionarios.html: SSLError"
+   ],
+   "estado": "ok",
+   "nombre": "Universidad del Tolima",
+   "vacantes_compatibles": 0
+  },
+  "unad": {
+   "paginas_leidas": 2,
+   "documentos": 2,
+   "errores": [],
+   "estado": "ok",
+   "nombre": "Universidad Nacional Abierta y a Distancia (UNAD)",
+   "vacantes_compatibles": 0
+  }
+ }
+}
