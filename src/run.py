@@ -31,7 +31,8 @@ def main(solo=None):
         n = 0
         for d in docs:
             for i, trozo in enumerate(partir_perfiles(d["texto"])):
-                ev = evaluar(trozo, perfil, u["ciudad"], u.get("modalidad_por_defecto", "presencial"), hoy)
+                ev = evaluar(trozo, perfil, u["ciudad"], u.get("modalidad_por_defecto", "presencial"), hoy,
+                             titulo=d["titulo"], url=d["url"], publicada=d.get("fecha"))
                 if not ev:
                     continue
                 vid = hashlib.sha1(f"{d['url']}#{i}#{trozo[:120]}".encode()).hexdigest()[:12]

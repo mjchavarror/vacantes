@@ -102,3 +102,29 @@ def test_partir_perfiles():
     base = "x " * 120
     texto = f"Intro\nPerfil CHA-01 {base}\nPerfil CHA-02 {base}\nPerfil CE-03 {base}"
     assert len(partir_perfiles(texto)) >= 3
+
+
+# --- Correcciones tras la primera corrida real ---
+def test_noticia_no_es_convocatoria():
+    t = ("Investigadores Unicaucanos compartieron sus avances científicos en escenarios internacionales de ciencia y "
+         "tecnología de alimentos. Sistemas alimentarios, sostenibilidad, educación, doctorado en ciencias.")
+    assert ev(t, "Popayán") is None
+
+
+def test_ruta_de_noticia_se_descarta():
+    t = "Convocatoria docente planta antropología género enfoque diferencial. Cierre: 20 de enero de 2027."
+    assert evaluar(t, PERFIL, "Bogotá", "presencial", HOY, url="https://x.edu.co/noticias/abc/") is None
+
+
+def test_vieja_sin_fecha_de_cierre_se_descarta():
+    t = ("Convocatoria docente planta tiempo completo antropología género enfoque diferencial, maestría en ciencias "
+         "sociales. Quien quiera aspirar debe enviar hoja de vida.")
+    assert evaluar(t, PERFIL, "Bogotá", "presencial", HOY, publicada=date(2026, 4, 15)) is None
+    assert evaluar(t, PERFIL, "Bogotá", "presencial", HOY, publicada=date(2026, 11, 20)) is not None
+
+
+def test_ciudad_por_defecto_de_la_universidad():
+    t = ("Convocatoria docente ocasional antropología género. Cierre 20 de enero de 2027. "
+         + "relleno " * 200 + "Cali Cali Cali")
+    r = ev(t, "Popayán", "remoto")
+    assert r and r["ciudad"] == "Popayán"

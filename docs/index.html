@@ -65,7 +65,7 @@ function pintar() {
     <article class="card ${x.ajuste}">
       <div class="fila"><div><h2>${esc(x.titulo)}</h2><div class="uni">${esc(x.universidad)}</div></div>
       <div><span class="tag ${x.ajuste}">${ETIQ[x.ajuste]}</span>${x.nueva?'<span class="tag nueva">Nueva</span>':''}</div></div>
-      <div class="meta"><span>${TIPOS[x.tipo]}</span><span>${esc(x.ciudad)}</span><span>${x.modalidad==="remoto"?"Remota":"Presencial"}</span><span>Cierre: ${fecha(x.cierre)}</span></div>
+      <div class="meta"><span>${TIPOS[x.tipo]}</span><span>${esc(x.ciudad)}</span><span>${x.modalidad==="remoto"?"Remota":"Presencial"}</span><span>Cierre: ${fecha(x.cierre)}</span>${x.publicada?`<span>Publicada: ${fecha(x.publicada)}</span>`:""}</div>
       <div class="ext">${esc(x.extracto)}…</div>
       ${x.alertas.map(m=>`<div class="alerta">⚠ ${esc(m)}</div>`).join("")}
       <div class="chips">${x.coincidencias.slice(0,8).map(c=>`<span class="chip">${esc(c)}</span>`).join("")}</div>

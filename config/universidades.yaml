@@ -21,6 +21,8 @@ universidades:
     nombre: Universidad de los Andes
     ciudad: Bogotá
     grupo: piloto-top
+    wp_api:
+      - https://cienciassociales.uniandes.edu.co
     urls:
       - https://cienciassociales.uniandes.edu.co/convocatoria/
     nota: Publica por facultad; sumar Administración, Educación y Ciencias.

@@ -110,24 +110,37 @@ def puntuar_tema(t: str, palabras: dict):
     return puntos, hallados, nucleo
 
 
-def evaluar(texto: str, perfil: dict, ciudad_defecto: str, modalidad_defecto: str = "presencial", hoy: date = None):
+DIAS_MAX_SIN_FECHA = 120  # una convocatoria sin fecha de cierre publicada hace más de esto se da por cerrada
+RUTA_NOTICIA_RE = re.compile(r"/(noticias?|news|blog|eventos?|prensa|agenda|galeria)/")
+SENAL_VACANTE_RE = re.compile(r"convocatoria|concurso|vacante|postul|cierre|vinculacion|banco de hojas")
+SENAL_CARGO_RE = re.compile(r"docente|profesor|investigador|catedra|planta|posdoctoral|concurso profesoral")
+
+
+def evaluar(texto: str, perfil: dict, ciudad_defecto: str, modalidad_defecto: str = "presencial", hoy: date = None,
+            titulo: str = "", url: str = "", publicada: date = None):
     """Devuelve dict con la evaluación o None si no aplica (excluida/cerrada/sin relación)."""
     hoy = hoy or date.today()
     t = norm(texto)
     if len(t) < 80:
         return None
+    if RUTA_NOTICIA_RE.search((url or "").lower()):
+        return None
     if es_excluido(t, perfil.get("excluir", [])):
         return None
-    if not re.search(r"docente|profesor|investigador|catedra|concurso profesoral|posdoctoral|convocatoria", t):
+    # Debe parecer una oferta de cargo: señal de convocatoria Y de cargo docente/investigador al inicio del texto
+    cabecera = norm(titulo) + " " + t[:600]
+    if not (SENAL_VACANTE_RE.search(cabecera) and SENAL_CARGO_RE.search(cabecera)):
         return None
 
     cierre, estado = detectar_cierre(t, hoy)
     if estado == "cerrada":
         return None
+    if estado == "sin_fecha" and publicada and (hoy - publicada).days > DIAS_MAX_SIN_FECHA:
+        return None  # vieja y sin fecha de cierre: casi seguro cerrada
 
     tipo = detectar_tipo(t)
     modalidad = detectar_modalidad(t, modalidad_defecto)
-    ciudad = detectar_ciudad(t, ciudad_defecto)
+    ciudad = detectar_ciudad(t[:500], ciudad_defecto)
 
     # Regla de la persona: remoto sirve en cualquier ciudad; presencial solo planta,
     # salvo Bogotá y Cali donde sirve toda modalidad.
@@ -179,4 +192,5 @@ def evaluar(texto: str, perfil: dict, ciudad_defecto: str, modalidad_defecto: st
         "ajuste": ajuste, "puntos": puntos, "coincidencias": sorted(set(hallados)),
         "tipo": tipo, "modalidad": modalidad, "ciudad": ciudad, "motivo_geo": motivo_geo,
         "cierre": cierre.isoformat() if cierre else None, "estado": estado, "alertas": alertas,
+        "publicada": publicada.isoformat() if publicada else None,
     }
