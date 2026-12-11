@@ -1,0 +1,93 @@
+# Lista de universidades y páginas "semilla" donde se publican convocatorias.
+# El rastreador entra a cada URL y sigue los enlaces que parezcan convocatorias docentes/investigación.
+# Para agregar una universidad, copia un bloque y cambia los datos. Nada más.
+#
+# verificada: URL vista en una búsqueda real (tal cual). "raiz" = página principal; el rastreador busca desde ahí.
+
+universidades:
+  # ---------- Grupo A: las 5 principales (piloto) ----------
+  - id: unal
+    nombre: Universidad Nacional de Colombia
+    ciudad: Bogotá
+    grupo: piloto-top
+    urls:
+      - https://selecciontalentounal.unal.edu.co/PortalSara/sitio/portalaspirantes/home
+      - https://amazonia.unal.edu.co/
+      - https://fchs.manizales.unal.edu.co/
+      - https://tumaco-pacifico.unal.edu.co/
+    nota: Cada sede/facultad publica por separado; hay que sumar páginas de más facultades (Humanas Bogotá, Medellín, Palmira).
+
+  - id: uniandes
+    nombre: Universidad de los Andes
+    ciudad: Bogotá
+    grupo: piloto-top
+    urls:
+      - https://cienciassociales.uniandes.edu.co/convocatoria/
+    nota: Publica por facultad; sumar Administración, Educación y Ciencias.
+
+  - id: javeriana
+    nombre: Pontificia Universidad Javeriana
+    ciudad: Bogotá
+    grupo: piloto-top
+    urls:
+      - https://www.javeriana.edu.co/informacion/trabaje-con-nosotros
+      - https://cpri.javeriana.edu.co/
+    nota: Convocatorias en PDF por facultad; sumar Estudios Ambientales y Rurales.
+
+  - id: univalle
+    nombre: Universidad del Valle
+    ciudad: Cali
+    grupo: piloto-top
+    urls:
+      - https://viceacademica.univalle.edu.co/
+    nota: Concursos masivos en PDF (resoluciones del Consejo Académico).
+
+  - id: udea
+    nombre: Universidad de Antioquia
+    ciudad: Medellín
+    grupo: piloto-top
+    urls:
+      - https://www.udea.edu.co/
+    nota: No encontré su página de convocatorias docentes en la búsqueda; se parte de la raíz. Revisar el reporte de salud tras la primera corrida.
+
+  # ---------- Grupo B: 5 de menor perfil alineadas con las palabras clave (piloto) ----------
+  - id: ucaldas
+    nombre: Universidad de Caldas
+    ciudad: Manizales
+    grupo: piloto-bajo
+    urls:
+      - https://concursodocente.ucaldas.edu.co/
+    nota: Concurso 2026-2027 con 105,5 plazas; tiene ciencias agropecuarias y sociales.
+
+  - id: unicordoba
+    nombre: Universidad de Córdoba
+    ciudad: Montería
+    grupo: piloto-bajo
+    urls:
+      - https://www.unicordoba.edu.co/
+    nota: Facultad de Ciencias Agrícolas; convocatorias como acuerdos en PDF.
+
+  - id: unicauca
+    nombre: Universidad del Cauca
+    ciudad: Popayán
+    grupo: piloto-bajo
+    urls:
+      - https://www.unicauca.edu.co/
+    nota: Antropología y ciencias agrarias; concursos semestrales de planta.
+
+  - id: ut
+    nombre: Universidad del Tolima
+    ciudad: Ibagué
+    grupo: piloto-bajo
+    urls:
+      - https://administrativos.ut.edu.co/
+    nota: Perfiles de planta 2026 en PDF/Excel con agrarias y sociales (ya vistos).
+
+  - id: unad
+    nombre: Universidad Nacional Abierta y a Distancia (UNAD)
+    ciudad: Bogotá
+    grupo: piloto-bajo
+    modalidad_por_defecto: remoto
+    urls:
+      - https://thumano.unad.edu.co/
+    nota: Banco permanente de hojas de vida (ocasionales y cátedra); modalidad a distancia.

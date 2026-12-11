@@ -1,0 +1,81 @@
+# Perfil de Mónica Juliana Chavarro Rodríguez (tomado de su hoja de vida, 24/07/2026)
+# Puedes editar pesos y palabras sin tocar el código.
+
+formacion:
+  maximo_titulo: maestria        # Maestría en Desarrollo Sustentable. NO tiene doctorado.
+  titulos: [antropologia, desarrollo sustentable]
+
+# Peso 3 = núcleo del perfil; 2 = muy relacionado; 1 = relacionado
+palabras:
+  3:
+    - antropolog
+    - genero
+    - enfoque diferencial
+    - enfoque de genero
+    - desarrollo rural
+    - desarrollo sostenible
+    - desarrollo sustentable
+    - ciencias agrarias
+    - ciencias agricolas
+    - agroalimentari
+    - seguridad alimentaria
+    - cambio climatico
+    - comunidades indigenas
+    - pueblos indigenas
+    - afrodescendient
+    - interculturalidad
+    - intercultural
+  2:
+    - ciencias sociales
+    - sociolog
+    - estudios culturales
+    - desarrollo territorial
+    - territorio
+    - enfoque social
+    - inclusion social
+    - inclusion
+    - politicas publicas
+    - metodologias participativas
+    - investigacion participativa
+    - investigacion social
+    - socioambiental
+    - agroecolog
+    - extension rural
+    - sistemas alimentarios
+    - ruralidad
+    - campesin
+    - equidad
+    - cuidado
+  1:
+    - investigacion cualitativa
+    - ciencias humanas
+    - humanidades
+    - ambiental
+    - sostenibilidad
+    - agropecuari
+    - agricol
+    - desarrollo
+    - comunitario
+    - educacion
+
+# Palabras que descartan (cargos que no son docentes ni de investigación)
+excluir:
+  - planta administrativa
+  - conductor
+  - monitoria
+  - monitor
+  - auxiliar academico
+  - estudiante auxiliar
+  - practicante
+  - pasante
+  - tutor par
+  - beca trabajo
+  - servicios generales
+  - elecciones
+  - rector
+  - decano
+  - director de departamento
+  - direccion de programa
+
+# Ciudades donde cualquier modalidad sirve
+ciudades_todas_modalidades: [bogota, cali]

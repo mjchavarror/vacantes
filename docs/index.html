@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vacantes universitarias para mi perfil</title>
+<style>
+  :root { --bg:#faf9f6; --card:#fff; --tx:#222; --mut:#6b6b6b; --bd:#e4e1da;
+          --alta:#1b7f4b; --media:#b7791f; --baja:#6b7280; --acc:#2f5d8a; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#17181a; --card:#212326; --tx:#eee; --mut:#a0a0a0; --bd:#34363a; --acc:#7fb1e3; } }
+  * { box-sizing:border-box } body { margin:0; font:16px/1.45 system-ui,sans-serif; background:var(--bg); color:var(--tx) }
+  header { padding:18px 16px 8px; max-width:820px; margin:auto } h1 { font-size:1.25rem; margin:0 0 2px }
+  .sub { color:var(--mut); font-size:.85rem }
+  .filtros { display:flex; flex-wrap:wrap; gap:8px; padding:8px 16px; max-width:820px; margin:auto }
+  select, input[type=search] { padding:8px 10px; border:1px solid var(--bd); border-radius:8px; background:var(--card); color:var(--tx); font-size:.9rem }
+  input[type=search] { flex:1 1 180px }
+  label.chk { display:flex; align-items:center; gap:6px; font-size:.9rem }
+  main { max-width:820px; margin:auto; padding:0 16px 40px }
+  .card { background:var(--card); border:1px solid var(--bd); border-radius:12px; padding:14px; margin:10px 0; border-left-width:5px }
+  .card.alta { border-left-color:var(--alta) } .card.media { border-left-color:var(--media) } .card.baja { border-left-color:var(--baja) }
+  .fila { display:flex; justify-content:space-between; gap:8px; align-items:flex-start }
+  .tag { font-size:.72rem; font-weight:700; text-transform:uppercase; padding:2px 8px; border-radius:99px; color:#fff; white-space:nowrap }
+  .tag.alta { background:var(--alta) } .tag.media { background:var(--media) } .tag.baja { background:var(--baja) }
+  .nueva { background:var(--acc); margin-left:6px }
+  h2 { font-size:1rem; margin:0 0 4px } .uni { color:var(--mut); font-size:.85rem }
+  .meta { display:flex; flex-wrap:wrap; gap:6px 12px; font-size:.82rem; color:var(--mut); margin:6px 0 }
+  .ext { font-size:.85rem; margin:6px 0 }
+  .alerta { font-size:.82rem; color:#b45309; margin:3px 0 } @media (prefers-color-scheme: dark){ .alerta{color:#f0b35a} }
+  .chips { display:flex; flex-wrap:wrap; gap:4px; margin:6px 0 } .chip { font-size:.72rem; background:var(--bg); border:1px solid var(--bd); border-radius:6px; padding:1px 6px }
+  a.ver { display:inline-block; margin-top:6px; color:var(--acc); font-weight:600; text-decoration:none }
+  details { margin:24px 0 } summary { cursor:pointer; color:var(--mut) } table { width:100%; font-size:.8rem; border-collapse:collapse; margin-top:8px }
+  td,th { text-align:left; padding:4px 6px; border-bottom:1px solid var(--bd) } .vacio { text-align:center; color:var(--mut); padding:30px 0 }
+</style>
+</head>
+<body>
+<header>
+  <h1>Vacantes universitarias para mi perfil</h1>
+  <div class="sub" id="act">Cargando…</div>
+</header>
+<div class="filtros">
+  <input type="search" id="q" placeholder="Buscar (género, Cali, agrarias…)">
+  <select id="fAjuste"><option value="">Todo ajuste</option><option value="alta">Alta</option><option value="media">Media</option><option value="baja">Baja</option></select>
+  <select id="fTipo"><option value="">Todo tipo</option></select>
+  <select id="fUni"><option value="">Todas las universidades</option></select>
+  <label class="chk"><input type="checkbox" id="fNueva"> Solo nuevas</label>
+</div>
+<main>
+  <div id="lista"></div>
+  <details><summary>Estado de la última revisión por universidad</summary><div id="salud"></div></details>
+</main>
+<script>
+const $ = s => document.querySelector(s);
+const ETIQ = {alta:"Posibilidad alta", media:"Posibilidad media", baja:"Esfuerzo mayor"};
+const TIPOS = {planta:"Planta", ocasional:"Ocasional", catedra:"Cátedra", investigacion:"Investigación", banco:"Banco de hojas de vida", desconocido:"Por confirmar"};
+let D = {vacantes:[], salud:{}};
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fecha = s => s ? new Date(s+"T12:00:00").toLocaleDateString("es-CO",{day:"numeric",month:"short",year:"numeric"}) : "sin fecha detectada";
+
+function pintar() {
+  const q = $("#q").value.toLowerCase(), a = $("#fAjuste").value, t = $("#fTipo").value, u = $("#fUni").value, n = $("#fNueva").checked;
+  const v = D.vacantes.filter(x => (!a || x.ajuste===a) && (!t || x.tipo===t) && (!u || x.universidad===u) && (!n || x.nueva) &&
+    (!q || (x.titulo+x.universidad+x.ciudad+x.extracto+x.coincidencias.join(" ")).toLowerCase().includes(q)));
+  $("#lista").innerHTML = v.length ? v.map(x => `
+    <article class="card ${x.ajuste}">
+      <div class="fila"><div><h2>${esc(x.titulo)}</h2><div class="uni">${esc(x.universidad)}</div></div>
+      <div><span class="tag ${x.ajuste}">${ETIQ[x.ajuste]}</span>${x.nueva?'<span class="tag nueva">Nueva</span>':''}</div></div>
+      <div class="meta"><span>${TIPOS[x.tipo]}</span><span>${esc(x.ciudad)}</span><span>${x.modalidad==="remoto"?"Remota":"Presencial"}</span><span>Cierre: ${fecha(x.cierre)}</span></div>
+      <div class="ext">${esc(x.extracto)}…</div>
+      ${x.alertas.map(m=>`<div class="alerta">⚠ ${esc(m)}</div>`).join("")}
+      <div class="chips">${x.coincidencias.slice(0,8).map(c=>`<span class="chip">${esc(c)}</span>`).join("")}</div>
+      <div class="meta">${esc(x.motivo_geo)}</div>
+      <a class="ver" href="${esc(x.url)}" target="_blank" rel="noopener">Ver convocatoria →</a>
+    </article>`).join("") : '<div class="vacio">No hay vacantes con estos filtros.</div>';
+}
+
+fetch("data.json?"+Date.now()).then(r=>r.json()).then(d => {
+  D = d;
+  $("#act").textContent = `Actualizado: ${d.actualizado} · ${d.total} vacantes compatibles`;
+  [...new Set(d.vacantes.map(x=>x.universidad))].sort().forEach(u => $("#fUni").insertAdjacentHTML("beforeend", `<option>${esc(u)}</option>`));
+  [...new Set(d.vacantes.map(x=>x.tipo))].forEach(t => $("#fTipo").insertAdjacentHTML("beforeend", `<option value="${t}">${TIPOS[t]||t}</option>`));
+  $("#salud").innerHTML = "<table><tr><th>Universidad</th><th>Páginas</th><th>Vacantes</th><th>Estado</th></tr>" +
+    Object.values(d.salud).map(s=>`<tr><td>${esc(s.nombre)}</td><td>${s.paginas_leidas}</td><td>${s.vacantes_compatibles||0}</td><td>${s.estado==="ok"?"✓":"Sin acceso: revisar URL"}</td></tr>`).join("") + "</table>";
+  pintar();
+}).catch(() => $("#act").textContent = "Aún no hay datos: ejecuta la primera revisión.");
+["q","fAjuste","fTipo","fUni","fNueva"].forEach(i => $("#"+i).addEventListener("input", pintar));
+</script>
+</body>
+</html>
